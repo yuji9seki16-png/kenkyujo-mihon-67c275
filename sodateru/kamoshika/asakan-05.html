@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カモシカ氏の朝刊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f0e6; --ink:#1c1a17; --sub:#5a554c; --rule:#1c1a17; --hair:#b9b09f;
+  --accent:#9b2d20; --box:#ebe4d5; --new:#9b2d20;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1b1a18; --ink:#ece6da; --sub:#a9a294; --rule:#ece6da; --hair:#4a463f;
+    --accent:#e07a5f; --box:#26241f; --new:#e07a5f;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1b1a18; --ink:#ece6da; --sub:#a9a294; --rule:#ece6da; --hair:#4a463f;
+  --accent:#e07a5f; --box:#26241f; --new:#e07a5f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;line-height:1.75;font-size:15.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
+.sans{font-family:"Noto Sans JP",sans-serif}
+
+/* 題字 */
+.mast{text-align:center;border-bottom:4px double var(--rule);padding-bottom:10px}
+.mast .ear{display:flex;justify-content:space-between;font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--sub);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.mast h1{font-size:clamp(40px,8vw,72px);margin:0;letter-spacing:.18em;font-weight:800;line-height:1.1}
+.mast .sub{font-size:13px;color:var(--sub);margin-top:4px;letter-spacing:.1em}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:"Noto Sans JP",sans-serif;font-size:12.5px;border-bottom:1px solid var(--rule);padding:6px 0;margin-bottom:20px}
+
+/* 一面 */
+.front{display:grid;grid-template-columns:2fr 1fr;gap:28px;border-bottom:2px solid var(--rule);padding-bottom:20px}
+.lead h2{font-size:clamp(28px,4.6vw,44px);line-height:1.25;margin:0 0 8px;font-weight:800}
+.lead .deck{font-size:18px;font-weight:700;color:var(--accent);margin:0 0 12px;line-height:1.5}
+.lead .body{columns:2;column-gap:24px;column-rule:1px solid var(--hair)}
+.lead .body p{margin:0 0 .8em;text-align:justify}
+.side{border-left:1px solid var(--hair);padding-left:22px}
+.side article{border-bottom:1px solid var(--hair);padding-bottom:12px;margin-bottom:12px}
+.side article:last-child{border:0}
+.side h3{font-size:19px;line-height:1.4;margin:0 0 6px}
+.side p{margin:0;font-size:14.5px}
+
+/* 面 */
+.page{margin-top:28px}
+.pagehead{display:flex;align-items:baseline;gap:12px;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:14px}
+.pagehead h2{margin:0;font-size:22px;letter-spacing:.3em}
+.pagehead span{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--sub)}
+.cols{columns:3 260px;column-gap:26px;column-rule:1px solid var(--hair)}
+.item{break-inside:avoid;margin-bottom:16px}
+.item h4{margin:0 0 4px;font-size:17px;line-height:1.45}
+.item p{margin:0;font-size:14.5px;text-align:justify}
+.item .src{font-family:"Noto Sans JP",sans-serif;font-size:11px;color:var(--sub);margin-top:3px}
+.rank{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:700;border:1px solid currentColor;padding:0 4px;margin-right:6px;vertical-align:2px}
+.rank.s{color:var(--accent)}
+.kamo{display:block;margin-top:4px;font-size:13px;color:var(--accent)}
+.kamo::before{content:"◆ カモシカには　";font-weight:700}
+
+/* 社説 */
+.editorial{margin-top:32px;border:2px solid var(--rule);padding:20px 22px;background:var(--box)}
+.editorial .kicker{font-family:"Noto Sans JP",sans-serif;font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+.editorial h2{font-size:clamp(24px,3.6vw,32px);margin:4px 0 4px;line-height:1.35}
+.editorial .by{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--sub);margin-bottom:14px}
+.editorial .text{columns:2 300px;column-gap:28px;column-rule:1px solid var(--hair)}
+.editorial .text p{margin:0 0 .9em;text-indent:1em;text-align:justify}
+.editorial .note{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;color:var(--sub);border-top:1px solid var(--hair);padding-top:8px;margin-top:6px}
+
+/* 市況・答え合わせ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+table{width:100%;border-collapse:collapse;font-family:"Noto Sans JP",sans-serif;font-size:13px}
+th,td{border-bottom:1px solid var(--hair);padding:6px 4px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:1px solid var(--rule)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--accent)} .muted{color:var(--sub)}
+.box{border:1px solid var(--rule);padding:12px 14px;margin-top:14px}
+.box h4{margin:0 0 6px;font-size:16px}
+.box p,.box li{font-size:14px;margin:0}
+.box ul{margin:0;padding-left:1.2em}
+.warn{border-left:4px solid var(--accent);background:var(--box);padding:10px 14px;margin-top:14px;font-size:14px}
+footer{margin-top:36px;border-top:4px double var(--rule);padding-top:10px;font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--sub)}
+
+@media (max-width:760px){
+  .front,.two{grid-template-columns:1fr}
+  .side{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:14px}
+  .lead .body{columns:1}
+  .cols{columns:1}
+  .editorial{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="ear"><span>第5号　11月23日夜〜28日21時の動き</span><span>調べ：コデ（Codex・検索50回以上）／編集：クロ</span></div>
+  <h1>カモシカ氏の朝刊</h1>
+  <div class="sub">世界から足元のニュースまで</div>
+</header>
+<div class="dateline"><span>2026年（令和8年）11月28日 土曜日・夕刊がわり</span><span>世界・東アジア・日本・京都・嵐山</span><span>嵐山：紅葉見頃／28・29日は雷雨・ひょうに注意</span></div>
+
+<!-- 一面 -->
+<section class="front">
+  <div class="lead">
+    <h2>家の米は安く、店の米は高いまま</h2>
+    <p class="deck">10月の米、スーパー向けは前年より27％安、外食向けは3％高。東京の物価は伸びを広げた</p>
+    <div class="body">
+      <p>農水省が27日に出した10月の米の流れの数字は、同じ米でも行き先で値段の向きが逆だった。小売向けの販売価格は前年比27.3％安。中食・外食向けは3.1％高。民間の在庫は380万トンで、前年より73万トン多い。</p>
+      <p>スーパーの平均は5キロ2,743円（16〜22日）。前の週より30円下がった。家庭の米びつは軽くなり、店の仕入れはまだ軽くならない。</p>
+      <p>暮らしの側の数字も出た。米穀機構の10月の調査では、家で食べる米は1人あたり前年比1.3％増、中食・外食の米は2.2％減。量の推計で、お金の調査ではない。</p>
+      <p>一方、外食チェーンの業界団体の10月は、売上8.2％増・客数5.0％増。好天と土曜日が1日多い暦の効果もある。新店も含む名目の数字で、家計調査の「外食」とは別ものだ。</p>
+      <p>そして東京都区部の11月の物価（生鮮を除く）は前年比2.9％。10月の2.6％から伸びを広げた。米が下がっても、暮らし全体の値段は上がっている。家計調査の10月分は12月8日に出る。</p>
+    </div>
+  </div>
+  <div class="side">
+    <article>
+      <h3>株は戻した、疑いは残った</h3>
+      <p>日経平均は20日の56,437円から27日58,711円へ。エヌビディア社長の復帰で米株は週5.6％高。ただ格付け会社は「下げ方向で監視」に入れた。</p>
+    </article>
+    <article>
+      <h3>台湾、地方選の開票</h3>
+      <p>28日に投票。金門・連江・基隆で勝利宣言。台北など六都と全体の結果は、締め切りの21時には確定できず。</p>
+    </article>
+    <article>
+      <h3>京都市、量り売りに補助</h3>
+      <p>食品小売店の量り売り・マイ容器などに経費の半分。2次募集の受付は12月1〜28日、着手の前に申請。</p>
+    </article>
+  </div>
+</section>
+
+<!-- 世界面 -->
+<section class="page">
+  <div class="pagehead"><h2>世界</h2><span>コデが15件拾い、ここでは7件に絞った</span></div>
+  <div class="cols">
+    <div class="item"><h4><span class="rank">A</span>米国、14の国・地域に追加関税の案</h4><p>25日公表。「つくりすぎ」を理由に、日本・韓国・台湾・EUに最大15％などと報道。26日に各国が反発。案であって、まだ発効していない。</p></div>
+    <div class="item"><h4><span class="rank">A</span>原油、11月で初めての週間高</h4><p>ブレントの期近（1月もの）は23日89.37ドル→27日95.44ドル。タンカーやサウジの施設への攻撃で供給に不安。2月ものは90.84ドルで、もの同士の差が開いた。</p><span class="kamo">燃料補助は27.3円へ減額。足代は少しずつ効いてくる</span></div>
+    <div class="item"><h4><span class="rank">A</span>米景気は強く、物価も高い</h4><p>7〜9月のGDP改定値は年率4.3％（速報3.4％）。10月の物価（PCE）は前年比3.8％。</p></div>
+    <div class="item"><h4><span class="rank">A</span>エヌビディア、格付けに黄信号</h4><p>S&amp;Pが25日、社長復帰後の経営の監督を問題にして監視対象に。会計や中国向け販売の結論は出ていない。</p></div>
+    <div class="item"><h4><span class="rank">A</span>英国の家庭の光熱費、1月から26％上がる</h4><p>上限の年額は1,723→2,166ポンド。EUの長期予算とウクライナ融資は今回まとまらず。</p></div>
+    <div class="item"><h4><span class="rank">A</span>Claude Ship、コードの直しから審査まで</h4><p>Anthropicが23日発表。会社自身が見落としもありうると説明。費用と使い勝手は、うちでは確かめていない。</p></div>
+    <div class="item"><h4><span class="rank">B</span>戦争と病</h4><p>ウクライナ大統領がロシアの大規模攻撃の準備を警告。米軍はイランの港の封鎖を破ろうとした船を止めたと発表。コンゴのエボラは確認例1万2,021人、戦闘で対応の人手が退いた。</p></div>
+  </div>
+</section>
+
+<!-- 東アジア面 -->
+<section class="page">
+  <div class="pagehead"><h2>東アジア</h2><span>10件から5件（台湾の選挙は一面）</span></div>
+  <div class="cols">
+    <div class="item"><h4><span class="rank s">S</span>投票の前日、中国軍機33・軍艦8</h4><p>台湾国防部が28日発表（27〜28日朝の24時間）。うち27機が中間線越えなど。前回（軍機6・軍艦12）とは日が違い、1日の数で意図は言えない。</p><span class="kamo">台湾との行き来の前提。民間の便に影響の報はない</span></div>
+    <div class="item"><h4><span class="rank">A</span>中国、国有の買い手を前に出す</h4><p>27日の国務院の会議で「国家隊」の役割を広げると表明。上海株は4.2％高。前回の信用買いの保証金引き下げ（30日実施）に重なる手。</p></div>
+    <div class="item"><h4><span class="rank">A</span>韓国、安定基金の積み増しを25社に打診</h4><p>銀行・証券に出資の余力を照会。準備から拡大の検討へ。実際に入れた額はまだ出ていない。</p></div>
+    <div class="item"><h4><span class="rank">A</span>台湾、自社株買いは57件</h4><p>予定の上限は332.65億台湾ドル。買った額ではない。報道によって合計の数え方が食い違う。</p></div>
+    <div class="item"><h4><span class="rank">A</span>中国の工場のもうけ、10月は20.1％増</h4><p>ただし11月の景況感は49.4の予想（30日発表）。工場のもうけと、家計や旅行の元気は別。</p><span class="kamo">中国からのお客の戻りは、来店の数で見る</span></div>
+  </div>
+</section>
+
+<!-- 日本面 -->
+<section class="page">
+  <div class="pagehead"><h2>日本</h2><span>米と物価は一面。8件から5件</span></div>
+  <div class="cols">
+    <div class="item"><h4><span class="rank s">S</span>円159円台半ば、155円には届かず</h4><p>27日のNY終値は159.55〜57円。23〜27日、155円を下回った日はない。長期金利（10年）は27日2.64％。</p><span class="kamo">輸入の資材、台湾とのお金のやりとり、海外講座の売上の換算</span></div>
+    <div class="item"><h4><span class="rank s">S</span>燃料補助、29.6円→27.3円</h4><p>26日から。24日のレギュラー全国平均は169.9円。補助は元売りへの原資で、店頭の値引き額そのものではない。</p><span class="kamo">配送・仕入れ・コンサルの移動費</span></div>
+    <div class="item"><h4><span class="rank s">S</span>鳥インフル、今季は3農場・約32万羽</h4><p>亀岡・旭・豊橋。23日の豊橋のあと、新しい農場の発生は26日時点で確認されず。卵の基準値（東京M）は27日も320円/kgで、前回から動かず。</p><span class="kamo">食堂と製造の卵。値段より先に、欠品の気配を見る</span></div>
+    <div class="item"><h4><span class="rank">A</span>スーパーの売上、10月は1.4％増</h4><p>既存店、食料品は0.8％増。名目の数字で、家で料理する人が増えたことを直接は示さない。</p></div>
+    <div class="item"><h4><span class="rank">A</span>家計調査の10月分は12月8日</h4><p>9月の実質消費支出は前年比−6.8％。前号で「未照合」とした数字を、公式資料で確かめた。</p></div>
+  </div>
+</section>
+
+<!-- 京都・嵐山面 -->
+<section class="page">
+  <div class="pagehead"><h2>京都・嵐山</h2><span>京都11件・嵐山9件から。嵐山だけの新しい取材は少ない</span></div>
+  <div class="cols">
+    <div class="item"><h4><span class="rank s">S</span>紅葉の週末、雷雨・突風・ひょうに注意</h4><p>京都地方気象台が27日、28〜29日について。平年より約10℃冷たい空気が入る見通し。府全体の注意で、嵐山の被害を伝えたものではない。</p><span class="kamo">来店、歩き・自転車の移動、外での催し。キャンセルは店の数字で見る</span></div>
+    <div class="item"><h4><span class="rank s">S</span>量り売り・マイ容器に補助、2次募集</h4><p>京都市が26日発表。市内に食品小売の店がある法人・個人。経費の1/2、受付は12月1日10時〜28日17時。着手の前に申請し、効果の検証と公開が条件。</p><span class="kamo">マルシェ（2F）の売り方と容器。使えるか・割に合うかは、まだ見ていない</span></div>
+    <div class="item"><h4><span class="rank">A</span>来春の嵐山観光駐車場、500円上げ</h4><p>2027年3月21日〜5月5日、平日1,500円・休日2,000円。いまの紅葉期の料金ではない。</p><span class="kamo">春の来店案内。値上げが客数をどちらへ動かすかは、わからない</span></div>
+    <div class="item"><h4><span class="rank">B</span>常寂光寺「見頃」、長辻通は規制中</h4><p>27日の紅葉だより。長辻通は平日11〜17時に北向き一方通行、28日は13〜17時に歩行者専用の計画（10月に決まっていたもの）。</p></div>
+    <div class="item"><h4><span class="rank">C</span>京都ポイントで223人が市を提訴</h4><p>マイナンバーカードを持たない人を外したのは違法、という原告の主張。判決ではない。</p></div>
+  </div>
+</section>
+
+<!-- 特別コラム -->
+<section class="editorial">
+  <div class="kicker">特別コラム ── 社説</div>
+  <h2>株価は一日で戻る。<br>決まりは一日では戻らない</h2>
+  <div class="by">ヘザー・コックス・リチャードソン「Letters from an American」11月23〜27日の便から　まとめ：クロ</div>
+  <div class="text">
+    <p>この週のヘザーは、ひとつの会社の人事から、国の決まりの話へ降りていった。</p>
+    <p>23日の朝、エヌビディアの取締役会が黄仁勲氏を社長に戻した。発表文には「政府の上の方から意見を受けた」とある。大統領は自ら取締役会に働きかけたと語り、「十分な保証を与えた」と述べた。株は一日で31.5％上がった。ヘザーは、6日前まで取締役会は復帰を否定していた、と書く。</p>
+    <p>24日、株は6％下げる。大統領が言った「徹底した調査」について、司法長官は「見ていただけで、捜査とは限らない」と言い直した。27日には、司法省が復帰の前に正式な捜査をしていなかったとロイターが報じ、情報機関は議会の職員に、交際相手が中国の情報機関に情報を渡していたと説明した。英フィナンシャル・タイムズは、AI株の弱さを一人の社長のせいにするのは読み違いだ、と指摘した。株は10月初めから4割近く下がったままだ。</p>
+    <p>ヘザーが一番重く見るのは、株価ではない。民間の会社の人事に、政府がこっそり口を出したことだ。市場の自由を掲げてきた側が、自らそれを手放した、と彼女は書く。そして、財産を最後に守るのは法の支配だ、という経済番組の司会者の言葉を引く。この経済のしくみは、民主主義のしくみに支えられている。</p>
+    <p>25日の便は感謝祭の歴史だった。南北戦争のさなかにリンカーンが感謝の日を国の行事にしたとき、戦っていた相手は「一握りの者が政府を握る」ことだった、と。</p>
+    <p>五通を並べると、筋は一本になる。株価は一日で戻せる。けれど、曲げた決まりの跡は一日では消えない。来年1月、議会の多数派が入れ替わり、調べる側がそろう。</p>
+    <p>遠い国の話に見えて、帳簿と同じところに根がある。数字は戻っても、どう戻したかの記録は残る。</p>
+  </div>
+  <div class="note">※ヘザー氏の見方をクロが要約したもの。彼女は大統領に批判的な立場で書いている。大統領の株の利益（最大1,500万ドル）は彼女の記述で、未照合。11/26の便は短い代筆回。</div>
+</section>
+
+<!-- 市況・答え合わせ -->
+<section class="page">
+  <div class="pagehead"><h2>数字と見立て</h2><span>前回11/23と比べる</span></div>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>指標</th><th>11/23号</th><th>今回</th><th></th></tr>
+        <tr><td>ドル円</td><td class="num">159.07</td><td class="num">159.56</td><td>円安へ少し（27日NY終値）</td></tr>
+        <tr><td>日経平均</td><td class="num">56,437</td><td class="num">58,711</td><td class="up">+4.0％（27日終値）</td></tr>
+        <tr><td>原油ブレント</td><td class="num">92.67</td><td class="num">95.44</td><td class="up">+3.0％（27日清算・1月もの）</td></tr>
+        <tr><td>金</td><td class="num">3,636ドル</td><td class="num">20,664円/g</td><td class="muted">国内小売に替えたので比べない</td></tr>
+        <tr><td>米10年債</td><td class="num">4.92％</td><td class="num">4.94％</td><td>ほぼ横ばい（財務省27日値）</td></tr>
+        <tr><td>米30年債</td><td class="num">5.31％</td><td class="num">5.33％</td><td>ほぼ横ばい（同）</td></tr>
+        <tr><td>ドル指数</td><td class="num">103.91</td><td class="num">104.04</td><td>ドル少し強く</td></tr>
+        <tr><td>日本の長期金利（10年）</td><td class="num">2.790％</td><td class="num">2.640％</td><td>下げ（−0.15）。取った先が違う</td></tr>
+        <tr><td>燃料補助（円/L）</td><td class="num">29.6</td><td class="num">27.3</td><td>減額</td></tr>
+        <tr><td>コメ 5キロ</td><td class="num">2,773円</td><td class="num">2,743円</td><td>−30円（16〜22日）</td></tr>
+        <tr><td>台湾ドル</td><td class="num">4.836円</td><td class="num">4.834円</td><td class="muted">出典を変えたので比べない</td></tr>
+        <tr><td>東京の物価（生鮮除く）</td><td class="num muted">—</td><td class="num">+2.9％</td><td class="muted">11月。10月は+2.6％</td></tr>
+        <tr><td>卵 東京M（円/kg）</td><td class="num muted">320（未照合）</td><td class="num">320</td><td>据え置き（27日・公式）</td></tr>
+      </table>
+      <p class="sans" style="font-size:11.5px;color:var(--sub);margin-top:6px">米国は感謝祭で26日休場。前号は週末の途中値が多かった。今回は27日の終値・清算値にほぼそろった。</p>
+      <div class="box">
+        <h4>組み合わせの点検</h4>
+        <ul>
+          <li><b>ドル不信型</b>（米30年債↑・ドル↓・金↑）：<b>そろっていない</b>。ドルは強いまま。</li>
+          <li><b>日本にいやな型</b>（原油↑・米金利↑・ドル↓）：<b>3つのうち2つ</b>。原油は上げ、米金利も少し上げ。ドルは弱まっていない。</li>
+          <li>先週の「株を売って国債を買う」から、株を買い戻す週へ。ただし、戻しの元は人事と政府の支えだった。</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th>続いている見立て</th><th>いま</th></tr>
+        <tr><td>① 財布が縮む局面が続く<br><span class="muted">当たり＝12/8発表の7〜9月期の実質個人消費が前期比マイナス／外れ＝ゼロ以上</span></td><td>判定待ち（12/8）</td></tr>
+        <tr><td>② 円安は大きく戻らない<br><span class="muted">外れ＝12/30までにNY終値で一度でも155円未満</span></td><td>判定待ち。23〜27日は155円未満なし（安値も158円台）</td></tr>
+        <tr><td>④ 原油は90ドル台に張り付く<br><span class="muted">当たり＝11/23〜12/30のブレント期近の清算値の75％以上の日が90〜100ドル</span></td><td>判定待ち（12/30）。<b>5日中4日</b>が範囲内（23日の89.37だけ外）<br><span class="muted">月末に期近が2月もの（いま90.84）に替わる。判定は当初のまま「その日の期近」で数え、並行して2月もの固定の値も記録する（ちゃぴ点検）。月平均は急な上げ下げが隠れ、「張り付く」の検証に向かないので採らない</span></td></tr>
+        <tr><td>⑤a AI株の調整は一週で終わらない<br><span class="muted">当たり＝12/9の日経平均終値が59,000円未満</span></td><td>判定待ち（12/9）。27日は58,711円、<b>あと289円</b>。24日には取引中に59,262円まで上げた<br><span class="muted">ちゃぴ：日経はAI株の代わりとして弱い（円安や他の業種でも上がる）。判定は残す。次からは半導体株の指数（SOX）が調整前の水準に戻ったかで見る</span></td></tr>
+        <tr><td>⑥a 訪日の中国客減は続く<br><span class="muted">当たり＝11月分が前年比30％以上減／外れ＝20％以内の減少／その間＝保留</span></td><td>判定待ち（12月中旬）</td></tr>
+        <tr><td>⑦ 鳥インフルは年内に卵の値段まで届く<br><span class="muted">当たり＝東京M基準値の12月平均が11月平均より10％以上高い</span></td><td>判定待ち（12/31）。確かめられた日はすべて320円。11月の毎日の表は取れていない</td></tr>
+        <tr><td>⑧ 10月も外食の実質支出は前年を下回らない<br><span class="muted">当たり＝家計調査の外食の実質前年同月比がゼロ以上</span></td><td>判定待ち（<b>12/8</b>に確定）。業界の10月は客数＋5.0％。ただし別の物差しなので、これで当たりとは言わない</td></tr>
+        <tr><td>⑤b AIへの期待（観察記録）<br><span class="muted">毎号、事実／市場の反応／解釈の3つだけを残す</span></td><td><b>事実</b>：社長復帰は政府の働きかけによると大統領側が認めた。S&amp;Pが監視対象に。中国・韓国が支えを広げた<br><b>反応</b>：エヌビディア23日+31.5％→24日−6％、米株は週+5.6％、日経+4.0％<br><b>解釈</b>：判定できない。戻しは人事と政府の支えによるもので、期待そのものが戻ったのかは分けられない</td></tr>
+      </table>
+      <p class="sans" style="font-size:11.5px;color:var(--sub);margin-top:6px">判定日を過ぎた見立ては今回もなし。12月8日に①と⑧が同じ日に答えを出す。<br>ちゃぴの点検メモ：①は7〜9月の改定値で、いまの家計の弱さは直接は測れない／②は「一度でも155円割れ」なので、一時のぶれと流れの変化を分けられない／⑥aは全国の訪日客と嵐山の来訪者を分けて見る／⑦は年末の需要でも卵は上がる。当たっても原因は別に確かめる。<b>当たったことと、理由が正しかったことは分けて記録する。</b></p>
+      <div class="box">
+        <h4>新しい見立て</h4>
+        <ul>
+          <li><b>⑨ 米が安いうちは、家でご飯を炊く量が増え続ける</b><br>
+            ①判定日＝米穀機構の12月分の発表日（2027年1月下旬）　②数値＝家庭内の精米消費（1人1か月）の10〜12月の3か月平均が前年比＋3％以上＝当たり／−3％超〜＋3％未満＝保留／−3％以下＝外れ　③外れの筋＝値段が下がっても食べる量は変わらず、10月の＋1.3％はぶれだった。前年が米高騰で食べる量が落ちた時期で、底上げに見えるだけの可能性も　④カモシカには＝第1段階（家で食べる方が割安）の確かめ<br><span class="muted">ちゃぴ点検で境目を直した（0.1％は月3kgに対して3g＝細かすぎる）。3％は統計の基準ではなく、実務上のかりの目安。⚠️ 米を食べる量と、台所に立つ回数は別のもの。漬物や味噌の出番に結びつけない</span></li>
+          <li><b>⑫ 店向けの米も、小売に遅れて下がる</b><br>
+            ①判定日＝農水省の1月分の発表日（2027年2〜3月）　②数値＝11月〜1月分のどれかで、中食・外食向け販売価格の前年比がマイナス＝当たり／3か月ともプラス＝外れ　③外れの筋＝業務用は年間の契約や在庫で値段が固く、小売とは別の動き　④カモシカには＝店の米の仕入れ値。小売が安くなっても、うちの仕入れは遅れる</li>
+          <li><b>⑭ 家計が苦しいと、仕込みキットが売れる（いちばん大事）</b><br>
+            ①判定日＝2027年1月15日（12月の締めのあと）　②数値＝11〜12月のカモシカの仕込みキットの販売数量と新しく買った人の数が、前年比で<b>どちらも増加</b>＝当たり／どちらも減少＝外れ／片方だけ＝保留　③外れの筋＝節約する人が増えても、自分で醸す人は増えない　④カモシカには＝仮説Bを、店の数字そのもので確かめる<br><span class="muted">数字は店のBASE・店頭の記録から取る（まだ集めていない）</span></li>
+          <li class="muted"><b>候補（観察だけ）</b>　⑩ 家で食べる米の割合が3か月平均で前年より上がる／⑪ 外食は安い店へ移る（ファストフードの客数の伸びがファミレスを上回る）／⑬ 輸入食材から国産へ（米が増え、小麦粉・パンが減る。関税案と直接はつながらない）／⑮ まとめ調理・作り置きが増える（測る手段がまだない）</li>
+        </ul>
+      </div>
+      <div class="warn">
+        <b>家計の仮説（A・Bに割ったもの）のいまの数え</b><br>
+        <b>A</b>（家計が弱い月に外食の実質支出は減るか）：9月＝<b>逆向き</b>。外食＋2.3％、同じ月の実質消費支出は前年比−6.8％（今回、公式資料で確かめた）。10月分は12/8。<br>
+        <b>B</b>（同じ月に仕込みキットの数量・新しく買う人は増えるか）：キットの数字はまだ照らしていない。⑭として正式な見立てにした。<br>
+        <b>C（ちゃぴ点検で新しく）</b>：家計が苦しいと、外食も自炊も<b>それぞれの中で選び直しが進む</b>。外食は手ごろな店と、お金を払う価値のある体験が残る。台所は自炊・作り置きが増え、割高な加工品が減る。AとBは「どちらか」ではない。別々に確かめ、両方当たることもありうる。<br>
+        <b>今回の材料</b>：家で食べる米は＋1.3％、中食・外食の米は−2.2％（量）。一方、外食チェーンの客数は＋5.0％（名目・新店込み）。物差しがばらばらで、向きもそろわない。調べた相手も違うので、同じ人が両方を増やしているとまでは言えない。<br>
+        <b>混ぜない3つの段</b>：① 家で食べる方が割安になる（お金）→ ② 台所に立つ回数が増える（暮らし）→ ③ 味噌やぬか床を自分で醸す人が増える（プロシューマー）。①から②はお金の理屈で説明できるかもしれない。②から③には、楽しさ・学び・うまくいった経験・文化の値打ちが要るのではないか。<br>
+        <b>分けて確かめたい問い</b>：人は「お金の事情で」台所に戻るのか。「戻りたくなる値打ちを渡されて」戻るのか。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="pagehead"><h2>確かめきれなかったこと</h2><span>コデの報告から</span></div>
+  <div class="cols sans" style="font-size:13px">
+    <div class="item"><p>・台湾地方選の21時時点の全結果（六都、政党別の数、同じ日の住民投票）。勝利宣言だけを確定にしていない</p></div>
+    <div class="item"><p>・卵の基準値の11月の毎日の表。取れた日だけを書き、空いた日を320円で埋めていない</p></div>
+    <div class="item"><p>・家計調査「外食を除く食料」の実質の増減（3号続けて欠けたまま）</p></div>
+    <div class="item"><p>・原油の取引所の公式の清算表。ドル円のNY終値を同じ配信元でそろえた5日分</p></div>
+    <div class="item"><p>・エヌビディアの会計・対中販売の結論。台湾・韓国・中国の支えで実際に買った額</p></div>
+    <div class="item"><p>・有機米・大豆・塩の仕入れ値、店の予約の増減、量り売り補助がうちに使えるか（今回も未調査）</p></div>
+  </div>
+</section>
+
+<footer>
+  原稿と出典URLは、手元の原稿に控えています。<br>
+  事実と見立てを分けて書いています。投資の助言ではありません。
+</footer>
+
+<script type="application/json" id="kiroku">
+{"日付":"2026-11-28","数字":{"米30年債":5.33,"ドル指数":104.04,"金国内小売円g":20664,"原油ブレント":95.44,"原油WTI":83.08,"ドル円":159.56,"日経平均":58711,"日本長期金利":2.640,"ガソリン補助":27.3,"米10年債":4.94,"コメ5kg":2743,"台湾ドル円":4.8336,"東京コアCPI前年比":2.9,"卵東京M":320},
+ "数字の注":"ほぼ27日の終値・清算値。ドル円はReuters NY終値159.55〜57、ブレントは1月限（2月限90.84）、金は国内小売に系列変更、日本10年は三井住友信託の引値（前回2.790とは出典が違う可能性）、台湾ドルはXe中間値",
+ "見立て":[
+  {"id":"20261117-1","内容":"日本は物価高で財布が縮む局面にしばらくいる","判定日":"2026-12-08","当たり":"7〜9月期の実質個人消費（2次速報）が前期比マイナス","外れ":"ゼロ以上","備考":"実質賃金は別に記録"},
+  {"id":"20261117-2","内容":"円安は米金利が高い間は大きく戻らない","判定日":"2026-12-30","外れ":"それまでにNY終値で一度でも155円未満","当たり":"それ以外","別の筋":"日銀利上げ・米景気悪化・株安での円買い","経過":{"11/23〜27":"155円未満なし（日足安値も158円超）"}},
+  {"id":"20261117-4","内容":"原油は90ドル台に張り付く","判定日":"2026-12-30","当たり":"11/23〜12/30のブレント期近清算値の75％以上の日が90〜100ドル","外れ":"それ未満","経過":{"清算値":{"11/23":89.37,"11/24":91.40,"11/25":94.61,"11/26":96.57,"11/27":95.44},"範囲内":"5日中4日","注":"1月限。月末に2月限へ乗り換え（27日2月限90.84）"}},
+  {"id":"20261121-5a","内容":"AI株の調整は一週で終わらない（株）","判定日":"2026-12-09","当たり":"日経平均終値が59,000円未満","外れ":"59,000円以上","別の筋":"SEC調査の懸念が沈静化し業績が投資を正当化して急反発","経過":{"11/24":58644.63,"11/25":57011.62,"11/26":57499.16,"11/27":58711.11,"注":"24日取引中高値59,262.57"}},
+  {"id":"20261121-5b","内容":"AIへの期待（観察記録・当たり外れなし）","判定日":null,"記録の型":"事実／市場反応／解釈（強化・維持・低下・判定不能）","記録":{"2026-11-23":{"事実":"エヌビディア創業者復帰、台湾・中国・韓国が株の下支え策","市場反応":"台湾株+2.16%、米株先物は反発（現物終値なし）","解釈":"判定不能"},"2026-11-28":{"事実":"復帰は政府の働きかけと大統領側が認める、S&Pが格付け監視、中国国家隊・韓国基金拡大","市場反応":"NVDA 23日+31.5%・24日-6%、S&P500週+5.6%、日経+4.0%","解釈":"判定不能（人事と政府の支えによる戻し）"}}},
+  {"id":"20261121-6a","内容":"訪日の中国客減は続く","判定日":"11月分の発表（12月中旬）","当たり":"前年比30％以上減","外れ":"20％以内の減少","保留":"20％超〜30％未満"},
+  {"id":"20261123-7","内容":"鳥インフルは年内に卵の値段まで届く","判定日":"2026-12-31","当たり":"JA全農たまご東京M基準値の12月平均が11月平均より10％以上高い","外れ":"11月平均以下","保留":"0％超〜10％未満","別の筋":"発生が散発で止まり在庫・他産地で埋まる／年末需要","注":"当たっても鳥インフルが原因とは断定しない","経過":{"確認値":{"11/02":320,"11/10":320,"11/17":320,"11/19":320,"11/24":320,"11/27":320},"欠け":"11月の日別全表は未取得","発生":"今季家きん3例・約32万羽（11/26時点）、野鳥33件"},"別記録":"カモシカの卵の実際の仕入れ単価 11月・12月","カモシカには":"卵を使う献立の原価と値付け"},
+  {"id":"20261123-8","内容":"10月も外食の実質支出は前年を下回らない","注":"支出であって回数ではない。①は前期比・⑧は前年同月比","判定日":"2026-12-08","当たり":"外食の実質前年同月比がゼロ以上","外れ":"マイナス","別の筋":"物価高が外食の回数に効き始めた","カモシカには":"仮説Aの2か月目","参考":"JF10月 売上+8.2%・客数+5.0%（名目・新店込み・別の物差し）"},
+  {"id":"20261128-9","内容":"米が安いうちは家庭で炊く米の量が増え続ける","判定日":"米穀機構12月分の発表日（2027年1月下旬）","当たり":"家庭内精米消費（1人1か月）10〜12月の3か月平均が前年比+3%以上","保留":"-3%超〜+3%未満","外れ":"-3%以下","別の筋":"価格が下がっても量は不変／前年が米高騰で消費減の時期だった底上げ","注":"ちゃぴ点検で0.1%→3%に修正（実務上の暫定基準）。米の量と台所に立つ回数は別。⚠️漬物・味噌の需要増と結びつけない","起点":"10月 家庭内+1.3%・中食外食-2.2%","カモシカには":"第1段階（家で食べる方が割安）の確かめ"},
+  {"id":"20261128-12","内容":"店向けの米も小売に遅れて下がる","判定日":"農水省1月分の発表日（2027年2〜3月）","当たり":"11月〜1月分のいずれかで中食・外食向け販売価格の前年比がマイナス","外れ":"3か月ともプラス","別の筋":"業務用は契約・在庫で価格が固い","起点":"10月 中食外食向け+3.1%・小売向け-27.3%","カモシカには":"店の米の仕入れ値"},
+  {"id":"20261128-14","内容":"家計圧迫が仕込み需要につながる","判定日":"2027-01-15","当たり":"11〜12月のカモシカ仕込みキット販売数量と新規購入者数が前年比ともに増加","外れ":"ともに減少","保留":"片方だけ増加","別の筋":"節約する人が増えても醸す人は増えない（第2段→第3段は楽しさ・学び・成功体験が要る）","データ":"BASE・店頭の記録（未収集）","カモシカには":"仮説Bを自社の数字で確かめる。最重要"}],
+ "候補":[{"id":"候補-10","内容":"家庭食への回帰","印":"家庭内の米消費シェアが3か月平均で前年比上昇"},{"id":"候補-11","内容":"外食の低価格帯への移行（仮説Cの外食側）","印":"ファストフードの客数伸び率がファミリーレストランを上回る","旧":"節約は買う商品の選別として現れる→仮説Cへ統合"},{"id":"候補-13","内容":"輸入食材から国産への代替","印":"米の消費量増と小麦粉・パンの購入数量減","注":"関税案とは直結しない"},{"id":"候補-15","内容":"家庭の調理をまとめる傾向","印":"まとめ調理・作り置きの頻度","注":"観測手段なし"}],
+ "前回の答え合わせ":{"今回":"判定日を過ぎた見立てなし"},
+ "仮説":{"A":"家計が弱い月に外食の実質支出は減るか","B":"家計が弱い月に仕込みキットの数量・新規購入者は増えるか","判定":"各3か月、同じ向き2回以上＝仮支持／逆向き2回以上＝見直し（暫定）","状態":{"A":"9月＝逆向き（外食+2.3%、実質消費支出-6.8%は公式で照合済み）","B":"未照合→⑭で検証"},"C":"家計が苦しいと外食も自炊もそれぞれの内部で選別が進む（ちゃぴ11/28）。A・Bは二者択一でなく独立に検証","3段階":"①家で食べる方が割安（経済）→②台所に立つ機会が増える（生活行動）→③自分で醸す人が増える（プロシューマー化）。②→③には楽しさ・学び・成功体験・文化的価値が要るのでは。混同しない","記録の作法":"的中と、立てた理由が正しかったことを分けて記録する","問い":"限られたお金と時間を人は何に振り向けているか"},
+ "決めたこと":{"④":"当初条件（その日の期近）を維持し、2月限固定の値を並行記録。次の見立てからは限月固定。月平均は不採用（ちゃぴ11/28と一致）","⑤a":"判定は残す。次からはSOX指数で調整前水準の回復を見る"},
+ "点検":{"ちゃぴ":"2026-11-28済（④維持＋限月固定の並行記録、⑤aは代理指標が弱い、⑨の境目を±3%に、⑫⑭を採用、仮説C、3段階を混同しない）"}}
+</script>
+</div>
+</body>
+</html>
