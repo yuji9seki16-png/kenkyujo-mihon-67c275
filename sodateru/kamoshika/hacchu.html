@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'none'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>カモシカ発注帳</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+<!-- 外部フォントを使わず、端末の日本語フォントで表示 -->
+
 <style>
 /* 片手で使う一列レイアウト：上に「発注先を探す／注文済み一覧」の切り替え、下にカード */
 :root{
@@ -100,6 +100,7 @@ dd{margin:0;overflow-wrap:anywhere;min-width:0}
 .target .cap{font-size:.72rem;color:var(--muted)}
 /* 確認シート */
 .sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--surface);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.sheet{max-height:85vh;overflow-y:auto}
 .sheet .in{max-width:608px;margin:0 auto;display:grid;gap:10px}
 .ol{display:grid;gap:4px;font-size:.85rem}
 .ol input,.ol textarea{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;width:100%;box-sizing:border-box}
@@ -142,10 +143,10 @@ dd{margin:0;overflow-wrap:anywhere;min-width:0}
 .who{font-size:.75rem;color:var(--muted)}
 </style>
 
-<div style="background:#22282a;color:#fff;font-size:.8rem;padding:8px 12px;display:flex;gap:12px;justify-content:space-between;align-items:center">見本です（品目・仕入れ先・名前はすべて架空。押した記録はこの画面の中だけで、どこにも送りません） <a style="color:#fff" href="../index.html#seed-04" onclick="try { if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; } } catch (error) {}">← 戻る</a></div>
+<div style="background:#22282a;color:#fff;font-size:.8rem;padding:8px 12px;display:flex;gap:12px;justify-content:space-between;align-items:center">見本です（品目・仕入れ先・名前はすべて架空。押した記録はこの画面の中だけで、どこにも送りません。保存せず、再読み込みで元に戻ります） <a style="color:#fff" href="../index.html#seed-04" onclick="try { if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; } } catch (error) {}">← 戻る</a></div>
 <form class="gate" id="gate" hidden>
   <h1>カモシカ発注帳</h1>
-  <p><b>店のものが切れそうなとき、誰がどこに頼むかを調べるアプリです。</b></p><p>はじめに、お店の合言葉と、あなたの名前を入れてください。この端末が覚えます。</p>
+  <p><b>店のものが切れそうなとき、誰がどこに頼むかを調べるアプリです。</b></p><p>はじめに、お店の合言葉と、あなたの名前を入れてください。この画面を閉じると忘れます。</p>
   <div class="field"><label for="g-pass">合言葉</label><input id="g-pass" type="password" required autocomplete="off"></div>
   <div class="field"><label for="g-name">名前（押した人として記録に残ります）</label><input id="g-name" required placeholder="例：はなこ"></div>
   <button class="btn main" type="submit">はじめる</button>
@@ -184,14 +185,14 @@ dd{margin:0;overflow-wrap:anywhere;min-width:0}
     <div class="list" id="list"></div>
     <button class="more" id="more" hidden>もっと見る</button>
     <form class="askbox" id="askform">
-      <h3>リストにない・判断できないときは、まとめ役へ</h3>
-      <p>リストにないものの判断と、リストへの追記はまとめ役の役目です。</p>
+      <h3>リストにない・判断できないときは、管理担当へ</h3>
+      <p>管理担当対応中 → 注文先を記録 → 定番なら新規追加へ。次から検索できます（この画面内だけ）。</p>
       <div class="field"><label for="ask-item">ほしいもの</label><input id="ask-item" required placeholder="例：竹ざる 大"></div>
       <div class="two">
         <div class="field"><label for="ask-from">いる場所</label><select id="ask-from"><option>食堂</option><option>ラボ</option><option>マルシェ</option></select></div>
         <div class="field"><label for="ask-qty">数・メモ</label><input id="ask-qty" placeholder="例：2つ・急ぎ"></div>
       </div>
-      <div><button class="btn req" type="submit">まとめ役に聞く</button></div>
+      <div><button class="btn req" type="submit">管理担当に聞く</button></div>
     </form>
     <label class="devicebox"><input type="checkbox" id="store-dev"> この端末は<b>店のiPad・PC</b>（電話番号やサイトを、押して開けるようにする）</label>
   </section>
@@ -199,6 +200,7 @@ dd{margin:0;overflow-wrap:anywhere;min-width:0}
   <section id="v-req" hidden>
     <div class="notice">みんなで同じ一覧を見ています。届いたかどうかは、「届くまでの日数」がたったら届いた扱いにします。遅れたときだけ［まだ届かない］を押してください。</div><button class="more" id="reload" type="button">最新にする</button><button class="more" id="print-open" type="button">印刷用の発注リスト</button>
     <div id="reqs"></div>
+    <div class="sec"><h2>定番・新規追加</h2><p class="cat">管理担当が「定番」で記録した品です。元の表へ写す流れの見本で、この画面内だけに並びます。下限・条件・日数は未確認です。</p><div class="list" id="new-items"></div></div>
   </section>
 </div>
 
@@ -211,6 +213,13 @@ dd{margin:0;overflow-wrap:anywhere;min-width:0}
   <form class="in" id="oform">
     <h3 id="osheet-h"></h3>
     <div class="chk" id="o-chk"></div>
+    <div id="m-fields" hidden>
+      <label class="ol">注文先（架空）<select id="m-vendor"><option value="">選んでください</option></select></label>
+      <label class="ol">頼み方<select id="m-method"><option value="">未確認</option><option>電話</option><option>FAX</option><option>Web</option><option>管理担当</option></select></label>
+      <label class="ol">発注単位<input id="m-unit" maxlength="40" placeholder="例：1箱"></label>
+      <label><input id="m-keep" type="checkbox" checked> 次からも探せるようにする（定番）。単発なら外す</label>
+      <p class="cat">申し送り欄に、次の人へ残す備考を書けます。注文は送信されません。</p>
+    </div>
     <label class="ol">納品日（任意）<input type="date" id="o-wish"></label>
     <label class="ol">個数（任意）<input type="text" id="o-qty" maxlength="20" placeholder="例：2箱"></label>
     <label class="ol">申し送り（届け先・気をつけることなど）<textarea id="o-note" rows="2" maxlength="120"></textarea></label>
@@ -226,7 +235,7 @@ dd{margin:0;overflow-wrap:anywhere;min-width:0}
     <h3 id="sheet-h"></h3>
     <pre id="sheet-msg"></pre>
     <div class="actions">
-      <a class="btn line" id="sheet-line" href="#" target="_blank" rel="noopener">LINEを開いて送る</a>
+      <button class="btn line" id="sheet-line" type="button">連絡文を確認した（見本）</button>
       <button class="btn quiet" id="sheet-cancel" type="button">閉じる</button>
     </div>
     <p class="cat" id="sheet-note" style="margin:0"></p>
@@ -242,12 +251,24 @@ const DEMO_ITEMS=[{"dept": "マルシェ", "cat": "仕入れ商品", "item": "�
 let DEMO_LOG=[[1795763369624,"たろう","食堂","注文した","キッチンペーパー","食堂","納品日: 個数:6巻｜厚手の同じ品番","demo-0001"],
  [1795842569624,"はなこ","ラボ","頼んだ","きび砂糖","食堂","残り2袋です","demo-0002"],
  [1795331369624,"じろう","マルシェ","注文した","いしり","マルシェ","個数:6本｜出荷日を確認済み","demo-0003"]];
+const DEMO_NEW=[], DEMO_DETAILS=new Map();
 const call=(fn,...a)=>new Promise(res=>setTimeout(()=>{
-  if(fn==="load") return res({items:DEMO_ITEMS,log:DEMO_LOG.slice()});
-  if(fn==="add"){const r=a[1];DEMO_LOG.push([Date.now(),r.name,r.from,r.act,r.item,r.to,r.memo||"",String(r.id)]);}
+  if(fn==="load") return res({items:DEMO_ITEMS.concat(DEMO_NEW),log:DEMO_LOG.slice()});
+  if(fn==="add"){
+    const r=a[1], first=DEMO_LOG.find(x=>String(x[7])===String(r.id));
+    const managed=r.act==="注文した"&&r.to==="管理担当"&&first;
+    const from=managed?first[2]:r.from;
+    if(managed){
+      const row={dept:from,cat:"新規追加",item:r.item,vendor:r.vendor,method:r.method,unit:r.unit,note:r.note||"",days:""};
+      DEMO_DETAILS.set(String(r.id),row);
+      if(r.keep&&!DEMO_NEW.some(x=>norm(x.item)===norm(r.item)&&x.dept===from)) DEMO_NEW.push({...row});
+    }
+    DEMO_LOG.push([Date.now(),r.name,from,r.act,r.item,r.to,r.memo||"",String(r.id)]);
+  }
   res(DEMO_LOG.slice());
 },150));
-const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const MEMORY=new Map();
+const store={get:(k,d)=>MEMORY.has(k)?MEMORY.get(k):d,set:(k,v)=>MEMORY.set(k,v),del:k=>MEMORY.delete(k)};
 let PASS="見本", NAME="見本の人";
 
 // ---------- ゆれに強い比較用の文字 ----------
@@ -365,7 +386,7 @@ function itemFor(name){return BY_NAME.get(norm(name))||null}
 function daysFor(it,place){
   if(!it) return {d:DEFAULT_DAYS,guess:true};
   const s=it.srcs.find(s=>s.owner.split("・").includes(place))||it.srcs[0];
-  return s?s.dd:{d:DEFAULT_DAYS,guess:true};
+  return s&&s.cat==="新規追加"?{unknown:true}:s?s.dd:{d:DEFAULT_DAYS,guess:true};
 }
 function rebuild(){
   const m=new Map();
@@ -381,12 +402,13 @@ function rebuild(){
     if(act==="取り消し") q.status="cancel";
   });
   const now=Date.now();
-  REQS=[...m.values()].filter(q=>q.status!=="cancel").map(q=>{
-    q.it=itemFor(q.item);
+  REQS=[...m.values()].map(q=>{
+    q.it=itemFor(q.item); q.manager=q.to==="管理担当"; q.detail=DEMO_DETAILS.get(q.id);
     if(q.status==="ord"){
-      q.dd=daysFor(q.it,q.orderBy); q.due=q.orderedAt+q.dd.d*DAY;
+      q.dd=q.manager?{unknown:true}:daysFor(q.it,q.orderBy);
+      q.due=q.dd.unknown?null:q.orderedAt+q.dd.d*DAY;
       if(q.wish) q.due=new Date(q.wish+"T23:59").getTime();
-      if(now>=q.due) q.status="auto"; // 日数がたった＝届いた扱い
+      if(q.due&&now>=q.due&&!q.manager&&!q.dd.unknown) q.status="auto"; // 既存品の動きは維持。新規品は受取を確認
     }
     return q;
   }).filter(q=>!((q.status==="done"||q.status==="auto")&&now-(q.due||q.log[q.log.length-1][1])>14*DAY))
@@ -404,7 +426,7 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){retu
 
 function via(s){
   const out=[];
-  if(s.route.how==="まとめ役") out.push(`<div class="via"><span>頼み方</span>まとめ役に依頼（リストにないものは、まとめ役がリストに足す）</div>`);
+  if(s.route.how==="まとめ役") out.push(`<div class="via"><span>頼み方</span>まとめ役に依頼（リストにないものは、管理担当に聞く）</div>`);
   if(s.tel) out.push(STORE_DEV
     ? `<a class="btn tel" href="tel:${esc(s.tel.replace(/[^\d+]/g,""))}">☎ ${esc(s.tel)}</a>`
     : `<div class="via"><span>店の電話で</span><b class="tel">${esc(s.tel)}</b></div>`);
@@ -427,14 +449,14 @@ function card(it){
   const deptOwner = it.owners.find(o=>DEPTS.includes(o));
   const srcs = notMine ? [] : it.srcs.filter(s=>!place||s.owner.split("・").includes(place)||!it.srcs.some(x=>x.owner.split("・").includes(place)));
   const open = REQS.find(q=>q.it===it&&(q.status==="req"||q.status==="ord"||q.status==="late"));
-  const stat = open?`<div class="when"><span>いま</span>${open.status==="req"?`${esc(open.to)}に頼んである（${fmt(open.t0)}）`:open.status==="late"?"注文したが、まだ届かない":`注文済み・${fmtD(open.due)}ごろ届く`}</div>`:"";
+  const stat = open?`<div class="when"><span>いま</span>${open.status==="req"?`${esc(open.to)}に頼んである（${fmt(open.t0)}）`:open.status==="late"?"注文したが、まだ届かない":(open.due?`注文済み・${fmtD(open.due)}ごろ届く`:"注文済み・届く日数は未確認")}</div>`:"";
   const act = notMine
     ? `<button class="btn req" data-pass="${it.idx}" data-to="${esc(deptOwner||it.owners[0])}">${esc(deptOwner||it.owners[0])}に頼む（LINE）</button>`
     : open&&(open.status==="ord"||open.status==="late") ? `<button class="btn quiet" type="button" disabled>注文済み</button>`
     : `<button class="btn main" data-order="${it.idx}">注文した</button><div class="hint">押しても注文は飛びません。記録だけです。注文は店の電話・PCで。</div>`;
   const noSrc = !notMine && (!srcs.length || srcs.every(s=>!s.vendor||s.route.how==="未記入"));
-  const tell = noSrc ? `<button class="btn req" type="button" data-tell="${it.idx}">まとめ役に伝える（発注先がない）</button>` : "";
-  return `<article class="card"><div class="row1"><span class="cat">使う場所</span><span class="places">${it.places.map(deptTag).join("")}</span><span class="cat">${esc(it.cats.join("・"))}</span></div><h2 class="item">${esc(it.item)}</h2><div class="owner"><span class="cat">発注するのは</span><b>${esc(owner)}</b>${notMine?`<span class="how pass">${esc(place)}は発注しない</span>`:""}</div>${stat}${srcs.map(srcBlock).join("")}<div class="actions">${act}${tell}</div></article>`;
+  const tell = noSrc ? `<button class="btn req" type="button" data-tell="${it.idx}">管理担当に聞く（発注先がない）</button>` : "";
+  return `<article class="card"><div class="row1"><span class="cat">使う場所</span><span class="places">${it.places.map(deptTag).join("")}</span><span class="cat">${esc(it.cats.join("・"))}</span></div><h2 class="item">${esc(it.item)}</h2>${it.cats.includes("新規追加")?`<div class="cat">定番・新規追加（下限・条件・日数は未確認）</div>`:""}<div class="owner"><span class="cat">発注するのは</span><b>${esc(owner)}</b>${notMine?`<span class="how pass">${esc(place)}は発注しない</span>`:""}</div>${stat}${srcs.map(srcBlock).join("")}<div class="actions">${act}${tell}</div></article>`;
 }
 function run(){
   const raw=$("#q").value; $("#clear").hidden=!raw;
@@ -446,13 +468,13 @@ function run(){
 }
 function render(){
   const L=lastList.slice(0,shown);
-  $("#list").innerHTML=L.length?L.map(card).join(""):`<p class="empty">見つかりませんでした。<br>ひらがなや短いことばで試すか、下からまとめ役に聞いてください。</p>`;
+  $("#list").innerHTML=L.length?L.map(card).join(""):`<p class="empty">見つかりませんでした。<br>ひらがなや短いことばで試すか、下から管理担当に聞いてください。</p>`;
   $("#more").hidden=lastList.length<=shown;
   $("#count").textContent=`${lastList.length}品目`;
 }
 function lineSheet(title,msg,note){
   $("#sheet-h").textContent=title; $("#sheet-msg").textContent=msg; $("#sheet-note").textContent=note||"";
-  $("#sheet-line").href="https:\/\/line.me\/R\/msg\/text\/?"+encodeURIComponent(msg);
+  // 見本では連絡文の表示だけ。外部リンクも送信もありません。
   $("#sheet").hidden=false; $("#scrim").hidden=false;
 }
 function closeSheet(){$("#sheet").hidden=true;$("#scrim").hidden=true;if(!$("#osheet").hidden) $("#o-cancel").click()}
@@ -463,16 +485,23 @@ function sameVendor(it,who){
   const vs=new Set(it.srcs.filter(s=>s.vendor&&(!who||s.owner.split("・").includes(who))).map(s=>norm(s.vendor)));
   return ITEMS.filter(x=>x!==it&&x.srcs.some(s=>s.vendor&&vs.has(norm(s.vendor)))).map(x=>x.item).slice(0,15);
 }
-function orderForm(title,ok,pre,it,who){
+function orderForm(title,ok,pre,it,who,manager=null){
   return new Promise(res=>{
     $("#osheet-h").textContent=title; $("#o-ok").textContent=ok;
+    $("#m-fields").hidden=!manager;
+    $("#m-vendor").value=""; $("#m-method").value=""; $("#m-unit").value=""; $("#m-keep").checked=true;
     $("#o-wish").value=(pre&&pre.wish)||""; $("#o-qty").value=(pre&&pre.qty)||""; $("#o-note").value=(pre&&pre.note)||"";
     const sv=sameVendor(it,who);
     $("#o-chk").innerHTML=pre?"":`<b>注文の前に確かめること</b><div>□ 同じ発注先で、ほかに要るものはない？まとめて頼む</div>${sv.length?`<div class="same">同じ発注先：${sv.map(esc).join("、")}</div>`:""}<div>□ 納品日はいつになる？</div><div>□ Web注文：送料無料の金額に届く？（迷ったらまとめ役に相談）</div>`;
     $("#o-chk").hidden=!!pre;
     $("#osheet").hidden=false; $("#scrim").hidden=false;
     const done=v=>{$("#osheet").hidden=true;$("#scrim").hidden=true;$("#oform").onsubmit=null;$("#o-cancel").onclick=null;res(v)};
-    $("#oform").onsubmit=e=>{e.preventDefault();done({wish:$("#o-wish").value,qty:$("#o-qty").value.trim().replace(/[｜\s]+/g," "),note:$("#o-note").value.trim().replace(/[｜\s]+/g," ")})};
+    $("#oform").onsubmit=e=>{
+      e.preventDefault();
+      const vendor=$("#m-vendor").value, method=$("#m-method").value, unit=$("#m-unit").value.trim(), keep=$("#m-keep").checked;
+      if(manager&&(!vendor||(keep&&(!method||!unit)))){toast("注文先を書いてください。定番には頼み方・発注単位も必要です。");return}
+      done({wish:$("#o-wish").value,qty:$("#o-qty").value.trim().replace(/[｜\s]+/g," "),note:$("#o-note").value.trim().replace(/[｜\s]+/g," "),vendor,method,unit,keep});
+    };
     $("#o-cancel").onclick=()=>done(null);
   });
 }
@@ -480,37 +509,38 @@ function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTim
 
 function reqCard(q){
   const it=q.it;
-  let target="";
-  if(q.status==="req"&&it&&DEPTS.includes(q.to)){
+  let target=q.detail?`<div class="target"><b>${esc(q.detail.vendor)}</b><div>頼み方：${esc(q.detail.method||"未確認")}／発注単位：${esc(q.detail.unit||"未確認")}</div><div>${esc(q.detail.note)}</div></div>`:"";
+  if(!q.detail&&q.status==="req"&&it&&DEPTS.includes(q.to)){
     const ss=it.srcs.filter(s=>s.owner.split("・").includes(q.to));
     target=ss.length?ss.map(srcBlock).join(""):`<div class="via">${esc(q.to)}の発注先がリストにありません → まとめ役へ</div>`;
   }
-  const due=q.due?`<div class="when"><span>届く目安</span>${fmtD(q.due)}ごろ（${q.dd.guess?"日数が未記入なので、仮に"+q.dd.d+"日":q.dd.d+"日"}）</div>`:"";
+  const due=q.due?`<div class="when"><span>届く目安</span>${fmtD(q.due)}ごろ（${q.dd.unknown?"指定の納品日・受取は未確認":q.dd.guess?"日数が未記入なので、仮に"+q.dd.d+"日":q.dd.d+"日"}）</div>`:"";
   const edit = q.status==="ord"||q.status==="late"||q.status==="auto"?`<button class="btn quiet" data-edit="${esc(q.id)}">直す（納品日・個数・申し送り）</button>`:"";
   const wn = (q.status==="req"?`<div class="hint">在庫を見て、必要な量を下回っていたら注文してください。</div>`:"")+(q.wish?`<div class="when"><span>納品日</span>${fmtD(new Date(q.wish+"T00:00").getTime())}</div>`:"")+(q.qty?`<div class="when"><span>個数</span>${esc(q.qty)}</div>`:"")+(q.note?`<div class="when"><span>申し送り</span>${esc(q.note)}</div>`:"");
-  const btn = q.status==="req"?`<button class="btn main" data-act="届いた" data-id="${esc(q.id)}">届いた</button><button class="btn quiet" data-act="注文した" data-id="${esc(q.id)}">注文した（納品日・個数を書く）</button>`
+  const btn = q.status==="req"&&q.manager?`<button class="btn main" data-act="管理担当注文" data-id="${esc(q.id)}">注文した（注文先を書く）</button>`:q.status==="req"?`<button class="btn main" data-act="届いた" data-id="${esc(q.id)}">届いた</button><button class="btn quiet" data-act="注文した" data-id="${esc(q.id)}">注文した（納品日・個数を書く）</button>`
             : q.status==="ord"?`<button class="btn main" data-act="届いた" data-id="${esc(q.id)}">届いた</button><button class="btn quiet" data-act="まだ届かない" data-id="${esc(q.id)}">まだ届かない</button>`
             : q.status==="auto"?`<button class="btn quiet" data-act="まだ届かない" data-id="${esc(q.id)}">まだ届かない</button>`
             : q.status==="late"?`<button class="btn main" data-act="届いた" data-id="${esc(q.id)}">届いた</button>`:"";
   const cancel = q.status==="req"||q.status==="ord"||q.status==="late"?`<button class="btn quiet" data-act="取り消し" data-id="${esc(q.id)}">取り消す（記録は残る）</button>`:"";
-  const route = q.type==="self"?`${esc(q.from)}が注文` : `${esc(q.from)} → ${esc(q.to)}`;
+  const route = q.manager&&q.status==="req"?`${esc(q.from)} → 管理担当対応中` : q.type==="self"?`${esc(q.from)}が注文` : `${esc(q.from)} → ${esc(q.to)}`;
   const cls = q.status==="ord"?"ordered":q.status==="late"?"late":q.status==="done"||q.status==="auto"?"done":"";
   return `<article class="card req ${cls}"><div class="route">${route}</div><h2 class="item">${esc(q.item)}</h2>${q.memo?`<div class="when"><span>メモ</span>${esc(q.memo)}</div>`:""}${wn}${q.status==="ord"||q.status==="late"?due:""}${target}<div class="actions">${btn}${edit}${cancel}</div><div class="log">${q.log.map(([a,t,n])=>`${esc(a)} ${fmt(t)}${n?"（"+esc(n)+"）":""}`).join("　→　")}</div></article>`;
 }
 function renderPrint(){
   const dept=$("#pv-dept").value;
-  const rows=REQS.filter(q=>q.orderedAt&&(!dept||q.orderBy===dept)).sort((a,b)=>a.orderedAt-b.orderedAt);
-  const srcOf=q=>{const it=q.it; if(!it) return null; return it.srcs.find(s=>s.owner.split("・").includes(q.orderBy))||it.srcs[0]||null};
+  const rows=REQS.filter(q=>q.status!=="cancel"&&q.orderedAt&&(!dept||q.orderBy===dept)).sort((a,b)=>a.orderedAt-b.orderedAt);
+  const srcOf=q=>{if(q.detail)return q.detail;const it=q.it; if(!it) return null; return it.srcs.find(s=>s.owner.split("・").includes(q.orderBy))||it.srcs[0]||null};
   const vendor=q=>{const s=srcOf(q); return s&&s.vendor||""};
   const ship=q=>{const s=srcOf(q); return s&&s.ship||""};
   const who=q=>{const l=q.log.find(x=>x[0]==="注文した"); return (l&&l[2])||q.orderBy||""};
   $("#pv-body").innerHTML=`<p style="margin:0 0 6px;font-size:12px">${esc(dept||"全部門")}｜${fmt(Date.now())} 時点</p><table><thead><tr><th>納品済み</th><th>注文者</th><th>発注日</th><th>発注先</th><th>納品日</th><th>注文商品</th><th>個数</th><th>申し送り</th><th>送料</th></tr></thead><tbody>${rows.length?rows.map(q=>`<tr><td class="ck">${q.status==="done"?"☑":"☐"}</td><td>${esc(who(q))}</td><td>${fmtD(q.orderedAt)}</td><td>${esc(vendor(q))}</td><td>${q.wish?fmtD(new Date(q.wish+"T00:00").getTime()):""}</td><td>${esc(q.item)}</td><td>${esc(q.qty||"")}</td><td>${esc(q.note||"")}</td><td>${esc(ship(q))}</td></tr>`).join(""):`<tr><td colspan="9">注文の記録はありません</td></tr>`}</tbody></table>`;
 }
 function renderReqs(){
-  const g={req:[],ord:[],late:[],done:[]};
-  REQS.forEach(q=>g[q.status==="auto"?"done":q.status].push(q));
+  const g={manager:[],req:[],ord:[],late:[],done:[],cancel:[]};
+  REQS.forEach(q=>g[q.status==="req"&&q.manager?"manager":q.status==="auto"?"done":q.status].push(q));
   const sec=(k,label,cls)=>`<div class="sec"><h2><i class="${cls}"></i>${label}（${g[k].length}）</h2><div class="list">${g[k].length?g[k].map(reqCard).join(""):`<p class="empty" style="padding:8px 0">なし</p>`}</div></div>`;
-  $("#reqs").innerHTML=sec("req","頼まれている","st-req")+sec("late","まだ届かない","st-late")+sec("ord","注文済み・届くのを待っている","st-ord")+sec("done","届いた（日数がたったもの・2週間分）","st-done");
+  $("#reqs").innerHTML=sec("manager","管理担当対応中","st-req")+sec("req","頼まれている","st-req")+sec("late","まだ届かない","st-late")+sec("ord","注文済み・届くのを待っている","st-ord")+sec("done","届いた（日数がたったもの・2週間分）","st-done")+sec("cancel","取り消し（記録は残る）","st-done");
+  $("#new-items").innerHTML=DEMO_NEW.length?DEMO_NEW.map(r=>`<article class="card"><h3 class="item">${esc(r.item)}</h3><div>定番・新規追加／${esc(r.dept)}</div><div>${esc(r.vendor)}／${esc(r.method)}／${esc(r.unit)}</div><div>${esc(r.note)}</div></article>`).join(""):`<p class="empty">まだありません</p>`;
 }
 function badge(){const n=REQS.filter(q=>q.status==="req"||q.status==="late").length;$("#badge").textContent=n||""}
 let VIEW="find";
@@ -528,7 +558,7 @@ async function record(rec,okMsg){
   if(busy) return false; busy=true; document.body.style.cursor="progress";
   document.querySelectorAll("[data-act],[data-order],[data-pass],[data-edit],[data-tell]").forEach(b=>b.disabled=true);
   try{
-    LOG=await call("add",PASS,{name:NAME,...rec}); rebuild();
+    LOG=await call("add",PASS,{name:NAME,...rec}); build(DEMO_ITEMS.concat(DEMO_NEW)); rebuild(); run();
     if(VIEW==="req") renderReqs(); else render();
     if(okMsg) toast(okMsg);
     return true;
@@ -545,7 +575,8 @@ async function refresh(){
 
 // ---------- 操作 ----------
 function wire(){
-  const cats=[...new Set(ITEMS.flatMap(i=>i.cats))].sort();
+  $("#m-vendor").innerHTML+=[...new Set(DEMO_ITEMS.map(r=>r.vendor).filter(v=>v.startsWith("△△")))].map(v=>`<option>${esc(v)}</option>`).join("");
+  const cats=[...new Set([...ITEMS.flatMap(i=>i.cats),"新規追加"])].sort();
   $("#f-cat").insertAdjacentHTML("beforeend",cats.map(c=>`<option>${esc(c)}</option>`).join(""));
   $("#f-how").insertAdjacentHTML("beforeend",HOWS.map(c=>`<option>${esc(c)}</option>`).join(""));
   ["#f-cat","#f-how"].forEach(s=>$(s).addEventListener("change",()=>{shown=20;run()}));
@@ -567,7 +598,7 @@ function wire(){
     if(tl){
       const it=ITEMS[+tl.dataset.tell], from=place||it.owners.find(x=>DEPTS.includes(x))||"";
       const msg=`【まとめ役へ｜${from||"発注帳"}から】\n${it.item}\n発注帳に発注先（または頼み方）がありません。リストに足してもらえますか？`;
-      if(await record({act:"頼んだ",id:newId(),from,to:"まとめ役",item:it.item,memo:"発注先がリストにない"})) lineSheet("記録しました。まだLINEは送っていません",msg,"LINEでまとめ役を選んで送ってください。");
+      if(await record({act:"頼んだ",id:newId(),from,to:"管理担当",item:it.item,memo:"発注先がリストにない"})) {show("req");toast("管理担当対応中に入りました（見本・連絡は送っていません）");}
       return;
     }
     if(p){
@@ -591,6 +622,7 @@ function wire(){
     }
   });
   $("#reqs").addEventListener("click",async e=>{
+    if(busy)return;
     const ed=e.target.closest("[data-edit]");
     if(ed){
       const q=REQS.find(x=>x.id===ed.dataset.edit); if(!q) return;
@@ -601,6 +633,12 @@ function wire(){
     const b=e.target.closest("[data-act]"); if(!b) return;
     const q=REQS.find(x=>x.id===b.dataset.id); if(!q) return;
     const act=b.dataset.act;
+    if(act==="管理担当注文"){
+      if(q.status!=="req"||!q.manager||busy)return;
+      const f=await orderForm(`「${q.item}」を管理担当が注文した（見本）`,"注文したと記録する",null,q.it,q.from,q); if(!f)return;
+      await record({act:"注文した",id:q.id,from:q.from,to:"管理担当",item:q.item,memo:packMemo(f),vendor:f.vendor,method:f.method,unit:f.unit,note:f.note,keep:f.keep},f.keep?"定番・新規追加に入りました。次から検索できます":"単発の注文として記録しました");
+      return;
+    }
     let memo="";
     if(act==="注文した"){const f=await orderForm(`「${q.item}」を注文した`,"注文したと記録する",null,q.it,DEPTS.includes(q.to)?q.to:place); if(!f) return; memo=packMemo(f)}
     const who=act==="注文した"?(DEPTS.includes(q.to)?q.to:(place||"")):(place||"");
@@ -609,10 +647,10 @@ function wire(){
   $("#askform").addEventListener("submit",async e=>{
     e.preventDefault();
     const item=$("#ask-item").value.trim(), from=$("#ask-from").value, memo=$("#ask-qty").value.trim();
-    if(!item) return;
+    if(!item||busy) return;
     const msg=`【まとめ役へ｜${from}から】\n${item}${memo?"（"+memo+"）":""}\nリストにないもの／判断できないものです。どうしたらよいですか？`;
-    if(await record({act:"頼んだ",id:newId(),from,to:"まとめ役",item,memo},"")){
-      lineSheet("記録しました。まだLINEは送っていません",msg,"LINEでまとめ役を選んで送ってください。");
+    if(await record({act:"頼んだ",id:newId(),from,to:"管理担当",item,memo},"")){
+      {show("req");toast("管理担当対応中に入りました（見本・連絡は送っていません）");}
       $("#askform").reset(); if(DEPTS.includes(place)) $("#ask-from").value=place;
     }
   });
