@@ -43,3 +43,34 @@ a:focus-visible,button:focus-visible{outline-color:var(--or)}
 .story .ba{margin:6px 0 14px;padding:10px 14px;background:#f3eee3;border-radius:8px;font-size:.95em}
 .story .ba span{font-size:.75em;letter-spacing:.08em;color:#8a5a2b;margin-right:6px}
 .story .ba b{color:#2b2420}
+
+/* 売れるHP 12/8 クロ：頭の約束・Before→After一覧・途中の相談ボタン・メール窓口 */
+html{scroll-behavior:smooth}
+.promise{margin:0 0 8px;padding:28px 20px;background:#FFFFD5;border:2px solid var(--yel);border-radius:24px}
+.promise-line{font-family:var(--pop-font);font-weight:700;font-size:clamp(20px,5.6vw,28px);line-height:1.6;text-wrap:balance;word-break:auto-phrase}
+.promise-sub{margin-top:18px;font-size:13px;font-weight:700;color:var(--or-deep);letter-spacing:.06em}
+.pba{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.pba a{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;padding:10px 14px;background:#fff;border-radius:12px;text-decoration:none;color:var(--sumi);font-size:14px;line-height:1.6}
+.pba-name{grid-row:span 2;font-weight:700;color:var(--or-deep);font-size:12px;min-width:5.5em}
+.pba-b{color:var(--sumi-soft);font-size:13px}
+.pba b{color:#2b2420}
+.pba b::before{content:"→ ";color:var(--or)}
+.promise-cta{margin-top:24px}
+.mid-cta{margin-top:40px}
+.promise-cta .button,.mid-cta .button,.contact .button{width:100%}
+.mail-lead{margin-top:14px;font-weight:700}
+.mail-address{margin-top:14px;text-align:center;font-weight:700;font-size:19px;user-select:all;overflow-wrap:anywhere}
+.mail-guide{margin:20px 0 0;padding-top:16px;border-top:1px dashed var(--peach);font-size:14px}
+.mail-guide dt{font-size:12px;font-weight:700;color:var(--or-deep);margin-top:10px}
+.mail-guide dt:first-child{margin-top:0}
+.mail-guide dd{margin:2px 0 0}
+.mail-note{margin-top:16px;font-size:13px;color:var(--sumi-soft)}
+@media(min-width:760px){.promise{padding:40px}.pba{grid-template-columns:repeat(2,minmax(0,1fr))}.promise-cta .button,.mid-cta .button,.contact .button{width:auto}}
+.promise{padding:24px 14px}.pba-name{width:6.2em;min-width:0}.promise-line{padding-inline:6px}.promise-sub{padding-inline:6px}
+@media(min-width:760px){.promise{padding:40px}}
+.tane-cta{margin-top:20px}.tane-cta .button{width:100%}@media(min-width:760px){.tane-cta .button{width:auto}}
+.promise-cta .button,.mid-cta .button,.tane-cta .button,.contact .button{padding-inline:14px;letter-spacing:0}
+
+.promise-offer{margin:18px 0 0;padding:18px 16px}.promise-offer .offer-title{font-weight:700;color:var(--or-deep);font-size:15px;margin-bottom:8px}.promise-offer p{font-size:14px}
+.promise .promise-offer{margin:18px 0 0;padding:16px 16px}.promise .promise-offer p{font-size:14px;line-height:1.8}.promise .promise-offer .offer-title{font-size:15px;margin-bottom:6px}
+.mail-sub{margin-top:10px;font-size:14px}
