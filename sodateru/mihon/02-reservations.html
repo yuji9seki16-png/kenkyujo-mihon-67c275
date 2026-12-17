@@ -51,4 +51,4 @@ function draw(){
 }
 $('#book').onclick=()=>{const slot=+$('#time').value,n=+$('#party').value,used=reservations.filter(r=>r.day===day&&r.slot===slot).reduce((t,r)=>t+r.n,0);if(used+n>slots[slot][1]){$('#notice').textContent='定員を超えます。別の枠をご案内ください。';return}reservations.push({day,slot,n,name:'見本のお客様B',via:'電話',memo:'当日の受付分',added:true});draw();$('#notice').textContent='選んだ枠と当日の台帳に予約を追加しました。'};
 draw();
-</script><nav class="sales-leaf-path" aria-label="見本の次の進み方"><a href="../index.html#seeds">8つの種</a><a href="../index.html#seasons">半年の流れ</a><a href="../index.html#contact">現場のことを相談する</a></nav></body></html>
+</script><nav class="sales-leaf-path" aria-label="見本の次の進み方"><a href="../index.html#seeds">8つの種</a><a href="../index.html#seasons">育てる流れ（毎月、続けるかを決める）</a><a href="../index.html#contact">現場のことを相談する</a></nav></body></html>
